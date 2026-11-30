@@ -21,15 +21,13 @@ public class FileOpener {
 		return new ArrayList<>();
     }
 
-    public static List<String> streamOpener(int day, int part){
+    public static List<String> streamOpener(int day, boolean isTest){
         String filename;
-        if (part == 1) {
+        if (!isTest) {
             filename = "day" + day + "/input.txt";
-        } else if (part == 0){
-            filename = "day" + day + "/input_test.txt";
         } else {
-            filename = "day" + day + "/input_test2.txt";
-        }
+            filename = "day" + day + "/input_test.txt";
+        } 
 
         try (Stream<String> stream = Files.lines(Paths.get(filename))) {
 			return stream.collect(Collectors.toList());
