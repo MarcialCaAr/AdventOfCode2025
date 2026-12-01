@@ -14,7 +14,7 @@ public class Day2_2 {
     static HashSet<Long> patternSet = new HashSet<>();
 
     private static void run() throws NumberFormatException {
-        String dataArray[] = FileOpener.opener(2, true).nextLine().split(",");
+        String dataArray[] = FileOpener.opener(2, false).nextLine().split(",");
 
         for (String dat : dataArray) {
             data.add(dat);
@@ -26,6 +26,9 @@ public class Day2_2 {
                 String currentId = Long.toString(i);
 
                 for(int j = 1; j <= currentId.length()/2; j++){
+                    if(currentId.length() % j != 0){
+                        continue;
+                    }
                     String patternCheck = currentId.substring(0, j);
                     for(int k = j; k <= currentId.length(); k+=j){
                         if(k+j > currentId.length()){
@@ -47,7 +50,7 @@ public class Day2_2 {
         for(Long l : patternSet){
             total += l;
         }
-        System.out.println(patternSet);
+        // System.out.println(patternSet);
         System.out.println(total);
     }
 
