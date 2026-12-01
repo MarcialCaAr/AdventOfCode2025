@@ -21,7 +21,7 @@ public class FileOpener {
 		return new ArrayList<>();
     }
 
-    public static List<String> streamOpener(int day, boolean isTest){
+    public static ArrayList<String> streamOpener(int day, boolean isTest){
         String filename;
         if (!isTest) {
             filename = "day" + day + "/input.txt";
@@ -30,7 +30,7 @@ public class FileOpener {
         } 
 
         try (Stream<String> stream = Files.lines(Paths.get(filename))) {
-			return stream.collect(Collectors.toList());
+			return (ArrayList<String>)stream.collect(Collectors.toList());
 		} catch (final IOException e) {
 			e.printStackTrace();
 		}

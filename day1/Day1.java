@@ -12,7 +12,7 @@ public class Day1 {
     private static int password = 0;
 
     private static void run() throws NumberFormatException {
-        ArrayList<String> dataArray = (ArrayList<String>) FileOpener.streamOpener(1, false);
+        ArrayList<String> dataArray = FileOpener.streamOpener(1, false);
 
         for (String dat : dataArray) {
             char direction = dat.charAt(0);
