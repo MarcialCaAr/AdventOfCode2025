@@ -2,20 +2,28 @@ package day6;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.ArrayList;
 
 import library.FileOpener;
 
 public class Day6 {
 
     private static void run() {
-        ArrayList<String> input = FileOpener.streamOpener(6, true);
+        String[][] board = FileOpener.streamOpener(6, false).stream().map(line -> line.trim().split("\\s+")).toArray(String[][]::new);
 
-        for (String line : input) {
-            System.out.println(line);
+        long res = 0;
+        for (int i = 0; i < board[0].length; i++) {
+            boolean isSum = "+".equals(board[board.length - 1][i]);
+            long columnSum = isSum ? 0 : 1;
+            for (int j = 0; j < board.length - 1; j++) {
+                if (isSum) {
+                    columnSum += Integer.parseInt(board[j][i]);
+                } else {
+                    columnSum *= Integer.parseInt(board[j][i]);
+                }
+            }
+            res += columnSum;
         }
-
-        System.out.println(input);
+        System.out.println(res);
     }
 
     public static void main(String[] args) {
