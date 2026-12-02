@@ -6,14 +6,14 @@ public class PrintingFormats {
     /**
     * Prints the board horizontally. This method is used to debug the performance of the game. If you want to see the results in a human readable format use printBoard ()
     * 
-    * @param board - the board to print
+    * @param costs - the board to print
     */
-    public static void printBoardHorizontal(Object[][] board) {
+    public static void printBoardHorizontal(double[][] costs) {
         // Prints all the data in the board
-        for (int i = 0; i < board.length; i++) {
+        for (int i = 0; i < costs.length; i++) {
             // Prints the board to standard output.
-            for (int j = 0; j < board[i].length; j++) {
-                System.out.print(board[i][j] + "");
+            for (int j = 0; j < costs[i].length; j++) {
+                System.out.print(costs[i][j] + "");
             }
             System.out.println();
         }
