@@ -4,10 +4,12 @@ import java.util.ArrayList;
 
 public class PrintingFormats {
     /**
-    * Prints the board horizontally. This method is used to debug the performance of the game. If you want to see the results in a human readable format use printBoard ()
-    * 
-    * @param costs - the board to print
-    */
+     * Prints the board horizontally. This method is used to debug the performance
+     * of the game. If you want to see the results in a human readable format use
+     * printBoard ()
+     * 
+     * @param costs - the board to print
+     */
     public static void printBoardHorizontal(double[][] costs) {
         // Prints all the data in the board
         for (int i = 0; i < costs.length; i++) {
@@ -27,6 +29,7 @@ public class PrintingFormats {
             System.out.println();
         }
     }
+
     public static void printBoardHorizontal(int[][] board) {
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
@@ -45,8 +48,16 @@ public class PrintingFormats {
         }
     }
 
-
     public static void printBoardVertical(Object[][] board) {
+        for (int j = 0; j < board[0].length; j++) {
+            for (int i = 0; i < board.length; i++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void printBoardVertical(char[][] board) {
         for (int j = 0; j < board[0].length; j++) {
             for (int i = 0; i < board.length; i++) {
                 System.out.print(board[i][j] + " ");
